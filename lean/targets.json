@@ -24,6 +24,30 @@
           "value": "若同一个公式在整段角度区间上都可行，就能统一认证单纯形与区间情形下用于约束量子测量不相容性的包含关系。"
         }
       },
+      "review": {
+        "boundary_cases": "The endpoints 0 and π/2 belong to the Lean interval. At π/2 the determinant of C₂ is zero, a case covered by positive semidefinite feasibility.",
+        "correspondence": {
+          "conclusion": "The six complex Hermitian blocks must each be positive semidefinite, and the three coordinate matrix equations and the normalization in SDP (37) must hold simultaneously.",
+          "correspondence": "Blockwise complex positive semidefiniteness is equivalent to positivity of the block diagonal matrix. The real affine equations are equivalent to the complex equations by injectivity of the entrywise inclusion.",
+          "definitions": "Proposition 5.4 specifies the three input matrices. Theorem 5.6 fixes γ. Appendix A.1 and Eq. (47) specify the radical and all six blocks. The identity matrix has size two.",
+          "hypotheses": "The angle θ is real and belongs to the closed interval [0, π/2]. All matrices and the scale are fixed functions or constants from the displayed formulas.",
+          "reviewer": "site-review-qBRplUKMeTGiDD3ClIb8RzKG9H3TV9KEnelUGW_Q0Bo",
+          "scope": "The target is feasibility of the specified alternative point in the closed interval. It records the conjecture of the five paper authors. The paper separately proves existence using two formulas.",
+          "source_statement": "Appendix A.1 asks whether the displayed C₁, C₂ and the four remaining blocks from Eq. (47) form a feasible point of SDP (37) for every θ in [0, π/2]."
+        },
+        "dependencies": "The target uses Mathlib real trigonometry, the complex order and matrix positive semidefiniteness. The separate solution imports the pinned TrureTuring feasibility module.",
+        "domains": "The angle is real, the matrices are two by two, and the six blocks are indexed in paper order by Fin 6. The semidefinite tests are over ℂ and the affine equations are over ℝ.",
+        "evidence": {
+          "audit_sha256": "34bdb99497dd60539091abc87b2a5db06f09c16266a755b906c9291bad53564f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "80fc2b86c0a3e6d88192142e66fdea590e58795b10454e5b47588aafd4afa8d5"
+        },
+        "nonvacuity": "The real interval contains 0, π/4 and π/2. At every point the inner radical is bounded below by 19 − 8√3 > 0 and the scale denominator is positive, so all specified matrices are defined.",
+        "preparer": "site-publication-daf98bbe5aeabe8601f2859644f2ca68b822f89f",
+        "reviewer": "site-review-qBRplUKMeTGiDD3ClIb8RzKG9H3TV9KEnelUGW_Q0Bo",
+        "source_sha256": "ff59839734de4c6057281dc6e551eff74676b61fe41b1d117f8b8e89ff84be10",
+        "target_digest": "adb3c64ae068ed397847e31b46b7f73cdddc9094e9a00c6fe8fe84ae5e641c67"
+      },
       "source": {
         "authors": [
           "Andreas Bluhm",
@@ -38,7 +62,7 @@
         "revision": "daf98bbe5aeabe8601f2859644f2ca68b822f89f",
         "sha256": "ff59839734de4c6057281dc6e551eff74676b61fe41b1d117f8b8e89ff84be10"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "adb3c64ae068ed397847e31b46b7f73cdddc9094e9a00c6fe8fe84ae5e641c67"
     }
   }
