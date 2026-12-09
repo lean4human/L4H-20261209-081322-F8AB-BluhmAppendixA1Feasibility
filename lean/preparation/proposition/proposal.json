@@ -1,0 +1,127 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Set $\\gamma=4/(1+\\sqrt{3})$. For a real angle $\\theta$, take $X(\\theta)=(X_1,X_2,X_3(\\theta))$ with\n\n$$\nX_1=\\operatorname{diag}(1,-2),\\qquad\nX_2=\\operatorname{diag}(-2,1),\\qquad\nX_3(\\theta)=\\begin{pmatrix}\n\\cos\\theta&\\sin\\theta\\\\\n\\sin\\theta&-\\cos\\theta\n\\end{pmatrix}.\n$$",
+      "id": "matrix-data",
+      "lean_fragment": "noncomputable def BluhmAppendixA1.X1 : Matrix (Fin 2) (Fin 2) ℝ :=\n  !![1, 0; 0, -2]\n\nnoncomputable def BluhmAppendixA1.X2 : Matrix (Fin 2) (Fin 2) ℝ :=\n  !![-2, 0; 0, 1]\n\nnoncomputable def BluhmAppendixA1.X3 (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  !![Real.cos θ, Real.sin θ; Real.sin θ, -Real.cos θ]\n\nnoncomputable def BluhmAppendixA1.gamma : ℝ :=\n  4 / (1 + Real.sqrt 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is this specified tuple $(C_1,\\ldots,C_6)$ feasible for SDP (37) at $X(\\theta)$ and $\\gamma$ for every $\\theta\\in[0,\\pi/2]$?",
+      "id": "angle",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ θ : ℝ, θ ∈ Set.Icc 0 (Real.pi / 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the first two blocks using $\\beta(\\theta)$.\n\n$$\n\\begin{aligned}\n\\beta(\\theta)&=\\sqrt{3}\\sqrt{(6-4\\sqrt{3})\\sin\\theta+6\\cos\\theta-4\\sqrt{3}+13},\\\\\nC_1&=\\left(\\frac{1}{\\sqrt{3}}-\\frac12\\right)\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix},\\\\\nC_2(\\theta)&=\\frac1{12}\\begin{pmatrix}\n3\\cos\\theta+8\\sqrt{3}-9-\\beta(\\theta)&3\\sin\\theta-2\\sqrt{3}+3\\\\\n3\\sin\\theta-2\\sqrt{3}+3&-3\\cos\\theta+8\\sqrt{3}-3-\\beta(\\theta)\n\\end{pmatrix}.\n\\end{aligned}\n$$",
+      "id": "first-two-blocks",
+      "lean_fragment": "noncomputable def BluhmAppendixA1.beta (θ : ℝ) : ℝ :=\n  Real.sqrt 3 * Real.sqrt ((6 - 4 * Real.sqrt 3) * Real.sin θ +\n    6 * Real.cos θ - 4 * Real.sqrt 3 + 13)\n\nnoncomputable def BluhmAppendixA1.C1 : Matrix (Fin 2) (Fin 2) ℝ :=\n  (1 / Real.sqrt 3 - 1 / 2 : ℝ) • !![1, 1; 1, 1]\n\nopen BluhmAppendixA1\n\nnoncomputable def BluhmAppendixA1.C2 (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  (1 / 12 : ℝ) •\n    !![3 * Real.cos θ + 8 * Real.sqrt 3 - 9 - beta θ, 3 * Real.sin θ - 2 * Real.sqrt 3 + 3;\n       3 * Real.sin θ - 2 * Real.sqrt 3 + 3, -3 * Real.cos θ + 8 * Real.sqrt 3 - 3 - beta θ]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the remaining four blocks by equation (47), writing $C_i$ and $X_3$ for their values at $\\theta$.\n\n$$\n\\begin{aligned}\nC_3&=-C_1-C_2+\\tfrac12 X_3+\\tfrac{\\gamma}{2}I_2,\\\\\nC_4&=-C_1+\\tfrac13 X_1+\\tfrac13 X_2+\\tfrac{\\gamma}{3}I_2,\\\\\nC_5&=-C_2-\\tfrac13 X_1+\\tfrac{\\gamma}{3}I_2,\\\\\nC_6&=C_1+C_2-\\tfrac13 X_2-\\tfrac12 X_3-\\tfrac{\\gamma}{6}I_2.\n\\end{aligned}\n$$",
+      "id": "remaining-blocks",
+      "lean_fragment": "noncomputable def BluhmAppendixA1.C3 (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  -C1 - C2 θ + (1 / 2 : ℝ) • X3 θ + (gamma / 2) • 1\n\nnoncomputable def BluhmAppendixA1.C4 (_θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  -C1 + (1 / 3 : ℝ) • X1 + (1 / 3 : ℝ) • X2 + (gamma / 3) • 1\n\nnoncomputable def BluhmAppendixA1.C5 (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  -C2 θ - (1 / 3 : ℝ) • X1 + (gamma / 3) • 1\n\nnoncomputable def BluhmAppendixA1.C6 (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  C1 + C2 θ - (1 / 3 : ℝ) • X2 - (1 / 2 : ℝ) • X3 θ - (gamma / 6) • 1\n\n/-- Index the paper's six matrices in order, starting at zero. -/\nnoncomputable def BluhmAppendixA1.C (i : Fin 6) (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  ![C1, C2 θ, C3 θ, C4 θ, C5 θ, C6 θ] i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Feasibility requires $C_i\\succeq 0$ in $M_2(\\mathbb C)$ for every $i=1,\\ldots,6$ and all four equalities below.",
+      "id": "complex-semidefiniteness",
+      "lean_fragment": "    (∀ i : Fin 6, ((C i θ).map (↑) : Matrix (Fin 2) (Fin 2) ℂ).PosSemidef) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C_1-2C_2+C_3+C_4-2C_5+C_6&=X_1,\\\\",
+      "id": "first-affine-equation",
+      "lean_fragment": "    C 0 θ - 2 • C 1 θ + C 2 θ + C 3 θ - 2 • C 4 θ + C 5 θ = X1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C_1+C_2-2C_3+C_4+C_5-2C_6&=X_2,\\\\",
+      "id": "second-affine-equation",
+      "lean_fragment": "    C 0 θ + C 1 θ - 2 • C 2 θ + C 3 θ + C 4 θ - 2 • C 5 θ = X2 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C_1+C_2+C_3-C_4-C_5-C_6&=X_3,\\\\",
+      "id": "third-affine-equation",
+      "lean_fragment": "    C 0 θ + C 1 θ + C 2 θ - C 3 θ - C 4 θ - C 5 θ = X3 θ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C_1+C_2+C_3-C_4-C_5-C_6&=X_3,\\\\\n\\sum_{i=1}^{6}C_i&=\\gamma I_2.\n\\end{aligned}",
+      "id": "normalization",
+      "lean_fragment": "    ∑ i, C i θ = gamma • 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-daf98bbe5aeabe8601f2859644f2ca68b822f89f",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the full Appendix A.1 conjecture with the fixed six-block tuple, including complex positive semidefiniteness and all four affine equalities at each admitted angle.",
+      "credit": "Andreas Bluhm, Eric Evert, Igor Klep, Victor Magron and Ion Nechita posed the Appendix A.1 conjecture in arXiv:2512.17706v1. Their Theorem 5.6 proves existence by a piecewise construction. The later TrureTuring theorem FreeSpectrahedronFeasibilityWitness.result proves feasibility of the Appendix A.1 tuple.",
+      "motivation": "An explicit certificate of SDP feasibility for the full interval gives a single formula for the simplex-and-interval inclusion used to study quantum incompatibility.",
+      "statement": "Set $\\gamma=4/(1+\\sqrt{3})$. For a real angle $\\theta$, take $X(\\theta)=(X_1,X_2,X_3(\\theta))$ with\n\n$$\nX_1=\\operatorname{diag}(1,-2),\\qquad\nX_2=\\operatorname{diag}(-2,1),\\qquad\nX_3(\\theta)=\\begin{pmatrix}\n\\cos\\theta&\\sin\\theta\\\\\n\\sin\\theta&-\\cos\\theta\n\\end{pmatrix}.\n$$\n\nDefine the first two blocks using $\\beta(\\theta)$.\n\n$$\n\\begin{aligned}\n\\beta(\\theta)&=\\sqrt{3}\\sqrt{(6-4\\sqrt{3})\\sin\\theta+6\\cos\\theta-4\\sqrt{3}+13},\\\\\nC_1&=\\left(\\frac{1}{\\sqrt{3}}-\\frac12\\right)\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix},\\\\\nC_2(\\theta)&=\\frac1{12}\\begin{pmatrix}\n3\\cos\\theta+8\\sqrt{3}-9-\\beta(\\theta)&3\\sin\\theta-2\\sqrt{3}+3\\\\\n3\\sin\\theta-2\\sqrt{3}+3&-3\\cos\\theta+8\\sqrt{3}-3-\\beta(\\theta)\n\\end{pmatrix}.\n\\end{aligned}\n$$\n\nDefine the remaining four blocks by equation (47), writing $C_i$ and $X_3$ for their values at $\\theta$.\n\n$$\n\\begin{aligned}\nC_3&=-C_1-C_2+\\tfrac12 X_3+\\tfrac{\\gamma}{2}I_2,\\\\\nC_4&=-C_1+\\tfrac13 X_1+\\tfrac13 X_2+\\tfrac{\\gamma}{3}I_2,\\\\\nC_5&=-C_2-\\tfrac13 X_1+\\tfrac{\\gamma}{3}I_2,\\\\\nC_6&=C_1+C_2-\\tfrac13 X_2-\\tfrac12 X_3-\\tfrac{\\gamma}{6}I_2.\n\\end{aligned}\n$$\n\nIs this specified tuple $(C_1,\\ldots,C_6)$ feasible for SDP (37) at $X(\\theta)$ and $\\gamma$ for every $\\theta\\in[0,\\pi/2]$? Feasibility requires $C_i\\succeq 0$ in $M_2(\\mathbb C)$ for every $i=1,\\ldots,6$ and all four equalities below.\n\n$$\n\\begin{aligned}\nC_1-2C_2+C_3+C_4-2C_5+C_6&=X_1,\\\\\nC_1+C_2-2C_3+C_4+C_5-2C_6&=X_2,\\\\\nC_1+C_2+C_3-C_4-C_5-C_6&=X_3,\\\\\n\\sum_{i=1}^{6}C_i&=\\gamma I_2.\n\\end{aligned}\n$$",
+      "title": "Feasibility of the explicit simplex-and-interval SDP tuple (Bluhm et al., Appendix A.1)"
+    },
+    "zh": {
+      "contribution": "目标完整形式化附录 A.1 的猜想，逐角度要求固定六元组的六个复半正定条件及四条仿射等式同时成立。",
+      "credit": "Andreas Bluhm、Eric Evert、Igor Klep、Victor Magron 与 Ion Nechita 在 arXiv:2512.17706v1 附录 A.1 提出猜想。原论文定理 5.6 分段证明可行解存在，TrureTuring 的固定声明 FreeSpectrahedronFeasibilityWitness.result 证明该附录指定六元组的可行性。",
+      "motivation": "在整个闭区间使用同一个显式六元组，可为单纯形与区间的包含关系提供统一的半正定规划证书，并用于研究量子测量的不相容性。",
+      "statement": "取 $\\gamma=4/(1+\\sqrt{3})$。对实数角度 $\\theta$，设 $X(\\theta)=(X_1,X_2,X_3(\\theta))$，其中各矩阵如下。\n\n$$\nX_1=\\operatorname{diag}(1,-2),\\qquad\nX_2=\\operatorname{diag}(-2,1),\\qquad\nX_3(\\theta)=\\begin{pmatrix}\n\\cos\\theta&\\sin\\theta\\\\\n\\sin\\theta&-\\cos\\theta\n\\end{pmatrix}.\n$$\n\n用 $\\beta(\\theta)$ 定义前两个矩阵块。\n\n$$\n\\begin{aligned}\n\\beta(\\theta)&=\\sqrt{3}\\sqrt{(6-4\\sqrt{3})\\sin\\theta+6\\cos\\theta-4\\sqrt{3}+13},\\\\\nC_1&=\\left(\\frac{1}{\\sqrt{3}}-\\frac12\\right)\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix},\\\\\nC_2(\\theta)&=\\frac1{12}\\begin{pmatrix}\n3\\cos\\theta+8\\sqrt{3}-9-\\beta(\\theta)&3\\sin\\theta-2\\sqrt{3}+3\\\\\n3\\sin\\theta-2\\sqrt{3}+3&-3\\cos\\theta+8\\sqrt{3}-3-\\beta(\\theta)\n\\end{pmatrix}.\n\\end{aligned}\n$$\n\n其余四个矩阵块按式 (47) 定义。以下 $C_i$ 和 $X_3$ 均取角度 $\\theta$ 处的值。\n\n$$\n\\begin{aligned}\nC_3&=-C_1-C_2+\\tfrac12 X_3+\\tfrac{\\gamma}{2}I_2,\\\\\nC_4&=-C_1+\\tfrac13 X_1+\\tfrac13 X_2+\\tfrac{\\gamma}{3}I_2,\\\\\nC_5&=-C_2-\\tfrac13 X_1+\\tfrac{\\gamma}{3}I_2,\\\\\nC_6&=C_1+C_2-\\tfrac13 X_2-\\tfrac12 X_3-\\tfrac{\\gamma}{6}I_2.\n\\end{aligned}\n$$\n\n对每个 $\\theta\\in[0,\\pi/2]$，这个指定的六元组 $(C_1,\\ldots,C_6)$ 是否都是给定 $X(\\theta)$ 和 $\\gamma$ 时半正定规划 (37) 的可行点？可行性要求每个 $C_i$ 在 $M_2(\\mathbb C)$ 中半正定，并且以下四个等式同时成立。\n\n$$\n\\begin{aligned}\nC_1-2C_2+C_3+C_4-2C_5+C_6&=X_1,\\\\\nC_1+C_2-2C_3+C_4+C_5-2C_6&=X_2,\\\\\nC_1+C_2+C_3-C_4-C_5-C_6&=X_3,\\\\\n\\sum_{i=1}^{6}C_i&=\\gamma I_2.\n\\end{aligned}\n$$",
+      "title": "单纯形与区间的显式半正定规划六元组是否可行？（Bluhm 等，附录 A.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-081322-F8AB-BluhmAppendixA1Feasibility",
+  "review_scope": {
+    "boundary_cases": "The endpoints 0 and π/2 belong to the Lean interval. At π/2 the determinant of C₂ is zero, a case covered by positive semidefinite feasibility.",
+    "correspondence": {
+      "conclusion": "The six complex Hermitian blocks must each be positive semidefinite, and the three coordinate matrix equations and the normalization in SDP (37) must hold simultaneously.",
+      "correspondence": "Blockwise complex positive semidefiniteness is equivalent to positivity of the block diagonal matrix. The real affine equations are equivalent to the complex equations by injectivity of the entrywise inclusion.",
+      "definitions": "Proposition 5.4 specifies the three input matrices. Theorem 5.6 fixes γ. Appendix A.1 and Eq. (47) specify the radical and all six blocks. The identity matrix has size two.",
+      "hypotheses": "The angle θ is real and belongs to the closed interval [0, π/2]. All matrices and the scale are fixed functions or constants from the displayed formulas.",
+      "reviewer": "site-review-qBRplUKMeTGiDD3ClIb8RzKG9H3TV9KEnelUGW_Q0Bo",
+      "scope": "The target is feasibility of the specified alternative point in the closed interval. It records the conjecture of the five paper authors. The paper separately proves existence using two formulas.",
+      "source_statement": "Appendix A.1 asks whether the displayed C₁, C₂ and the four remaining blocks from Eq. (47) form a feasible point of SDP (37) for every θ in [0, π/2]."
+    },
+    "dependencies": "The target uses Mathlib real trigonometry, the complex order and matrix positive semidefiniteness. The separate solution imports the pinned TrureTuring feasibility module.",
+    "domains": "The angle is real, the matrices are two by two, and the six blocks are indexed in paper order by Fin 6. The semidefinite tests are over ℂ and the affine equations are over ℝ.",
+    "nonvacuity": "The real interval contains 0, π/4 and π/2. At every point the inner radical is bounded below by 19 − 8√3 > 0 and the scale denominator is positive, so all specified matrices are defined.",
+    "preparer": "site-publication-daf98bbe5aeabe8601f2859644f2ca68b822f89f",
+    "reviewer": "site-review-qBRplUKMeTGiDD3ClIb8RzKG9H3TV9KEnelUGW_Q0Bo",
+    "source_sha256": "ff59839734de4c6057281dc6e551eff74676b61fe41b1d117f8b8e89ff84be10",
+    "target_digest": "adb3c64ae068ed397847e31b46b7f73cdddc9094e9a00c6fe8fe84ae5e641c67"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andreas Bluhm",
+      "Eric Evert",
+      "Igor Klep",
+      "Victor Magron",
+      "Ion Nechita"
+    ],
+    "locator": "Appendix A.1, “Alternative point that is conjectured to be feasible,” pp. 57–58. See SDP (37), p. 33, Proposition 5.4, p. 34, and Eq. (47), p. 54.",
+    "path": "README.md",
+    "prior_credit": "Bluhm, Evert, Klep, Magron and Nechita proved feasibility by a two-piece construction in Theorem 5.6 and proposed the single formula in Appendix A.1. TrureTuring later formalized feasibility of that exact tuple.",
+    "revision": "daf98bbe5aeabe8601f2859644f2ca68b822f89f",
+    "sha256": "ff59839734de4c6057281dc6e551eff74676b61fe41b1d117f8b8e89ff84be10"
+  },
+  "source_digest": "ff59839734de4c6057281dc6e551eff74676b61fe41b1d117f8b8e89ff84be10",
+  "sources": {
+    "README.md": {
+      "sha256": "ff59839734de4c6057281dc6e551eff74676b61fe41b1d117f8b8e89ff84be10"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Order\nimport Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic\nimport Mathlib.LinearAlgebra.Matrix.PosDef\n\nopen Matrix\nopen scoped BigOperators ComplexOrder\n\nnoncomputable def BluhmAppendixA1.X1 : Matrix (Fin 2) (Fin 2) ℝ :=\n  !![1, 0; 0, -2]\n\nnoncomputable def BluhmAppendixA1.X2 : Matrix (Fin 2) (Fin 2) ℝ :=\n  !![-2, 0; 0, 1]\n\nnoncomputable def BluhmAppendixA1.X3 (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  !![Real.cos θ, Real.sin θ; Real.sin θ, -Real.cos θ]\n\nnoncomputable def BluhmAppendixA1.gamma : ℝ :=\n  4 / (1 + Real.sqrt 3)\n\nnoncomputable def BluhmAppendixA1.beta (θ : ℝ) : ℝ :=\n  Real.sqrt 3 * Real.sqrt ((6 - 4 * Real.sqrt 3) * Real.sin θ +\n    6 * Real.cos θ - 4 * Real.sqrt 3 + 13)\n\nnoncomputable def BluhmAppendixA1.C1 : Matrix (Fin 2) (Fin 2) ℝ :=\n  (1 / Real.sqrt 3 - 1 / 2 : ℝ) • !![1, 1; 1, 1]\n\nopen BluhmAppendixA1\n\nnoncomputable def BluhmAppendixA1.C2 (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  (1 / 12 : ℝ) •\n    !![3 * Real.cos θ + 8 * Real.sqrt 3 - 9 - beta θ, 3 * Real.sin θ - 2 * Real.sqrt 3 + 3;\n       3 * Real.sin θ - 2 * Real.sqrt 3 + 3, -3 * Real.cos θ + 8 * Real.sqrt 3 - 3 - beta θ]\n\nnoncomputable def BluhmAppendixA1.C3 (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  -C1 - C2 θ + (1 / 2 : ℝ) • X3 θ + (gamma / 2) • 1\n\nnoncomputable def BluhmAppendixA1.C4 (_θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  -C1 + (1 / 3 : ℝ) • X1 + (1 / 3 : ℝ) • X2 + (gamma / 3) • 1\n\nnoncomputable def BluhmAppendixA1.C5 (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  -C2 θ - (1 / 3 : ℝ) • X1 + (gamma / 3) • 1\n\nnoncomputable def BluhmAppendixA1.C6 (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  C1 + C2 θ - (1 / 3 : ℝ) • X2 - (1 / 2 : ℝ) • X3 θ - (gamma / 6) • 1\n\n/-- Index the paper's six matrices in order, starting at zero. -/\nnoncomputable def BluhmAppendixA1.C (i : Fin 6) (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  ![C1, C2 θ, C3 θ, C4 θ, C5 θ, C6 θ] i\n\n/-- The tuple of Appendix A.1 satisfies SDP (37) for every angle in the closed interval. -/\ndef wishpool_target_prop : Prop :=\n  ∀ θ : ℝ, θ ∈ Set.Icc 0 (Real.pi / 2) →\n    (∀ i : Fin 6, ((C i θ).map (↑) : Matrix (Fin 2) (Fin 2) ℂ).PosSemidef) ∧\n    C 0 θ - 2 • C 1 θ + C 2 θ + C 3 θ - 2 • C 4 θ + C 5 θ = X1 ∧\n    C 0 θ + C 1 θ - 2 • C 2 θ + C 3 θ + C 4 θ - 2 • C 5 θ = X2 ∧\n    C 0 θ + C 1 θ + C 2 θ - C 3 θ - C 4 θ - C 5 θ = X3 θ ∧\n    ∑ i, C i θ = gamma • 1\n",
+    "state": "preparing",
+    "target_digest": "adb3c64ae068ed397847e31b46b7f73cdddc9094e9a00c6fe8fe84ae5e641c67"
+  },
+  "target_id": "proposition"
+}
