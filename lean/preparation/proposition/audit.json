@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero the third matrix is diag(1, −1), and at π/2 its two off-diagonal entries are one and its diagonal entries are zero.",
+      "clause": "matrix-data",
+      "conclusion": "These definitions supply all three right-hand sides X₁, X₂ and X₃ and the fixed factor γ in the normalization.",
+      "definitions": "The two diagonal matrices, the symmetric sine-cosine matrix and the radical scale agree entry for entry with Proposition 5.4 and Theorem 5.6.",
+      "dependencies": "Mathlib supplies real trigonometric functions, the nonnegative square root and arithmetic on two-by-two matrices.",
+      "hypotheses": "The input angle is real and lies in the closed interval specified by Appendix A.1. The scale is fixed at four divided by one plus the nonnegative square root of three.",
+      "nonvacuity": "The square-root denominator is positive. The sine and cosine give a real symmetric matrix even at the two endpoints.",
+      "quantifiers": "The three matrices and the scale are specified before imposing feasibility for each angle.",
+      "scope_and_credit": "Proposition 5.4 supplies the X family and Theorem 5.6 fixes γ. Appendix A.1 uses this data for its alternative tuple.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both θ = 0 and θ = π/2 satisfy the antecedent. A block can be singular at an endpoint and satisfy semidefinite feasibility.",
+      "clause": "angle",
+      "conclusion": "For every such angle the consequent requires feasibility of the same concretely defined six-block tuple.",
+      "definitions": "Lean expresses the paper's interval [0, π/2] using Set.Icc and the standard real π.",
+      "dependencies": "The angle range uses Mathlib's real numbers, trigonometric constant π and closed intervals.",
+      "hypotheses": "Membership in Set.Icc is the sole antecedent of the target proposition and consists of the two weak endpoint inequalities.",
+      "nonvacuity": "The interval contains zero because π is positive, and π/4 is an interior instance. The assertion imposes feasibility at these angles.",
+      "quantifiers": "The universal quantifier ranges over all real angles satisfying 0 ≤ θ and θ ≤ π/2.",
+      "scope_and_credit": "The interval is exactly the one attached to the Appendix A.1 conjecture. Proposition 5.4 also discusses a wider interval for the classification of matrix extreme points.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inner radicand at zero is 19 − 4√3, and at π/2 it is 19 − 8√3. Both evaluations use the same formula.",
+      "clause": "first-two-blocks",
+      "conclusion": "The formulas determine the first two blocks used in the semidefinite and affine constraints of the target.",
+      "definitions": "The factor on the all-ones block, the radical β, the diagonal constants −9 and −3, and the repeated off-diagonal coefficient all match Appendix A.1.",
+      "dependencies": "Real.sqrt selects the nonnegative square root, and real scalar multiplication implements the displayed factors on the corresponding matrices.",
+      "hypotheses": "The interval implies 0 ≤ sin θ ≤ 1 and cos θ ≥ 0. Writing r = √3 gives an inner radicand at least 19 − 8r > 0.",
+      "nonvacuity": "The inner radicand is positive throughout the interval and √3 is nonzero, so the source formulas evaluate as real matrices at every admitted angle.",
+      "quantifiers": "The constant first block and the angle-indexed second block are fixed for every angle in the target.",
+      "scope_and_credit": "Bluhm, Evert, Klep, Magron and Nechita propose these exact blocks in Appendix A.1. Theorem 5.6 establishes existence using a piecewise construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The four formulas extend to zero and π/2 without a case split. The unused angle parameter of C₄ reflects its independence from θ.",
+      "clause": "remaining-blocks",
+      "conclusion": "Eq. (47) determines the remaining four blocks and gives the ordered family used in every constraint.",
+      "definitions": "The terms in C₃ through C₆ match Eq. (47), including −γI₂/6 in C₆ and both positive X terms in C₄.",
+      "dependencies": "These matrix expressions use addition, subtraction, real scalar multiplication and the two-by-two identity in Mathlib.",
+      "hypotheses": "The formulas use the same fixed γ and identity I₂ and the entries of X and C₂ at the single quantified angle.",
+      "nonvacuity": "The arithmetic uses denominators two, three and six and previously defined real matrices, so it defines four actual blocks at every angle.",
+      "quantifiers": "For each angle the definitions fix C₃ through C₆ after substituting the first two blocks and X₃. The index family uses the six blocks in order.",
+      "scope_and_credit": "The four affine expressions come from Eq. (47) in the proof of Theorem 5.6 and are explicitly reused by the authors in Appendix A.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "PosSemidef includes singular blocks. At π/2 the determinant of C₂ vanishes and that angle remains in the statement.",
+      "clause": "complex-semidefiniteness",
+      "conclusion": "The block diagonal quadratic form is the sum of the six block forms. Testing vectors supported in one block gives the converse, so this is precisely the first constraint of SDP (37).",
+      "definitions": "The entrywise real-to-complex map makes the real symmetric blocks Hermitian. PosSemidef uses the complex quadratic form criterion.",
+      "dependencies": "Mathlib provides the complex order and Matrix.PosSemidef for the entrywise complex images of the six matrices.",
+      "hypotheses": "The matrices come from the displayed formulas at that angle. Their symmetry follows from the displayed entries and real linear combinations.",
+      "nonvacuity": "The quantified index type has exactly six members, each denoting a specified two-by-two matrix. The complex test vectors are arbitrary.",
+      "quantifiers": "At each allowed angle the Lean quantifier over Fin 6 imposes the PSD condition on every one of the six blocks.",
+      "scope_and_credit": "The PSD constraint comes from SDP (37). Appendix A.1 asks for feasibility of all the specified blocks, and the determinant discussion describes a route to this condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Substitution of Eq. (47) gives this identity at zero and π/2 as well as all interior angles.",
+      "clause": "first-affine-equation",
+      "conclusion": "The equation has coefficients (1, −2, 1, 1, −2, 1) and right-hand side X₁. The entrywise real-to-complex map is injective and preserves the equation.",
+      "definitions": "Lean indices 0 through 5 denote C₁ through C₆, and the summands corresponding to C₂ and C₅ carry the coefficients −2.",
+      "dependencies": "The equation uses matrix addition, subtraction and scalar multiples with the vector of six blocks defined just above the proposition.",
+      "hypotheses": "All terms evaluate at the same θ with fixed γ and X₁ as defined from Proposition 5.4.",
+      "nonvacuity": "All the terms are defined on the interval and yield an actual matrix equality, as witnessed by substitution of the four affine formulas.",
+      "quantifiers": "The first affine identity is required for the six prescribed blocks at every admitted θ.",
+      "scope_and_credit": "This is the first affine row of SDP (37) in the paper. Eq. (47) was obtained in the source by solving these affine rows.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The row requires the same coefficient pattern at both endpoints, where the specified matrices remain defined.",
+      "clause": "second-affine-equation",
+      "conclusion": "The row has coefficients (1, 1, −2, 1, 1, −2) and equals X₂. Its real formulation is equivalent to the complex equality by entrywise injectivity.",
+      "definitions": "The coefficients on C₃ and C₆ are −2, and each of the other four blocks carries coefficient +1.",
+      "dependencies": "This row uses Mathlib's arithmetic on real matrices and the entrywise real-to-complex embedding preserves the result.",
+      "hypotheses": "The equation is evaluated with exactly the prescribed six blocks and the constant matrix X₂.",
+      "nonvacuity": "Substituting C₃ through C₆ from Eq. (47) cancels all but X₂. No invertibility condition on a block is needed.",
+      "quantifiers": "The second affine identity is part of the conjunction at every angle in the paper's interval.",
+      "scope_and_credit": "The coefficient pattern and X₂ right-hand side are those in the second affine row of SDP (37).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The third row holds as an obligation when X₃ is diagonal at zero and when X₃ is off-diagonal at π/2.",
+      "clause": "third-affine-equation",
+      "conclusion": "The sum of the first three blocks less the sum of the last three equals X₃(θ), with the same equality after embedding into complex matrices.",
+      "definitions": "The first three blocks have coefficient plus one, and the last three have coefficient minus one.",
+      "dependencies": "This row uses real matrix arithmetic and the previously defined sine-cosine input X₃.",
+      "hypotheses": "The hypothesis is the common closed angle interval, and X₃ is the trigonometric matrix defined by Proposition 5.4.",
+      "nonvacuity": "Both sides of the equation are concrete real matrices at every admitted angle. Substitution from Eq. (47) gives X₃.",
+      "quantifiers": "The third row of the SDP is imposed at each angle and relates the prescribed blocks to X₃ evaluated at that same angle.",
+      "scope_and_credit": "This is the third affine equation of SDP (37), one of the constraints the source uses to derive Eq. (47).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum retains all six terms at zero and π/2 even when an individual block is singular.",
+      "clause": "normalization",
+      "conclusion": "The finite sum is exactly γI₂ over the real matrices. The injective entrywise embedding gives the same normalization over the complex matrices.",
+      "definitions": "The sum over Fin 6 counts each Cᵢ once and the matrix numeral one is the two-by-two identity I₂.",
+      "dependencies": "The Lean expression uses the finite matrix sum and real scalar multiplication of the identity matrix.",
+      "hypotheses": "The scalar on I₂ is the fixed γ from Theorem 5.6, applied to the same blocks as in the other feasibility constraints.",
+      "nonvacuity": "The index family has six entries and γ is well-defined and positive. The normalization follows by summing Eq. (47) with the first two blocks.",
+      "quantifiers": "The sum constraint ranges over all six blocks at each angle in the quantified interval.",
+      "scope_and_credit": "This is the last affine row of SDP (37), which is part of the full feasibility asserted in Appendix A.1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "80fc2b86c0a3e6d88192142e66fdea590e58795b10454e5b47588aafd4afa8d5",
+  "repository": "lean4human/L4H-20261209-081322-F8AB-BluhmAppendixA1Feasibility",
+  "reviewer_operation": "site-review-qBRplUKMeTGiDD3ClIb8RzKG9H3TV9KEnelUGW_Q0Bo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states the entire Appendix A.1 conjecture. The clauses identify the closed angle interval, γ and the three input matrices, the two blocks given in the appendix, the remaining four blocks from Eq. (47), and every constraint in SDP (37). The real-to-complex inclusion preserves and reflects the affine equations and converts the real symmetric blocks to Hermitian matrices for the six semidefinite tests. The source's determinant discussion does not impose a separate strict inequality. The paper's Theorem 5.6 proves existence by a piecewise construction and Appendix A.1 asks for the specified single formula.",
+  "source_digest": "ff59839734de4c6057281dc6e551eff74676b61fe41b1d117f8b8e89ff84be10",
+  "target_id": "proposition"
+}
