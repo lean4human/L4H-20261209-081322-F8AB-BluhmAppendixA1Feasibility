@@ -9,5 +9,37 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-081322-F8AB-BluhmAppendixA1Feasibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Set $\\gamma=4/(1+\\sqrt{3})$. For a real angle $\\theta$, take $X(\\theta)=(X_1,X_2,X_3(\\theta))$ with\n\n$$\nX_1=\\operatorname{diag}(1,-2),\\qquad\nX_2=\\operatorname{diag}(-2,1),\\qquad\nX_3(\\theta)=\\begin{pmatrix}\n\\cos\\theta&\\sin\\theta\\\\\n\\sin\\theta&-\\cos\\theta\n\\end{pmatrix}.\n$$\n\nDefine the first two blocks using $\\beta(\\theta)$.\n\n$$\n\\begin{aligned}\n\\beta(\\theta)&=\\sqrt{3}\\sqrt{(6-4\\sqrt{3})\\sin\\theta+6\\cos\\theta-4\\sqrt{3}+13},\\\\\nC_1&=\\left(\\frac{1}{\\sqrt{3}}-\\frac12\\right)\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix},\\\\\nC_2(\\theta)&=\\frac1{12}\\begin{pmatrix}\n3\\cos\\theta+8\\sqrt{3}-9-\\beta(\\theta)&3\\sin\\theta-2\\sqrt{3}+3\\\\\n3\\sin\\theta-2\\sqrt{3}+3&-3\\cos\\theta+8\\sqrt{3}-3-\\beta(\\theta)\n\\end{pmatrix}.\n\\end{aligned}\n$$\n\nDefine the remaining four blocks by equation (47), writing $C_i$ and $X_3$ for their values at $\\theta$.\n\n$$\n\\begin{aligned}\nC_3&=-C_1-C_2+\\tfrac12 X_3+\\tfrac{\\gamma}{2}I_2,\\\\\nC_4&=-C_1+\\tfrac13 X_1+\\tfrac13 X_2+\\tfrac{\\gamma}{3}I_2,\\\\\nC_5&=-C_2-\\tfrac13 X_1+\\tfrac{\\gamma}{3}I_2,\\\\\nC_6&=C_1+C_2-\\tfrac13 X_2-\\tfrac12 X_3-\\tfrac{\\gamma}{6}I_2.\n\\end{aligned}\n$$\n\nIs this specified tuple $(C_1,\\ldots,C_6)$ feasible for SDP (37) at $X(\\theta)$ and $\\gamma$ for every $\\theta\\in[0,\\pi/2]$? Feasibility requires $C_i\\succeq 0$ in $M_2(\\mathbb C)$ for every $i=1,\\ldots,6$ and all four equalities below.\n\n$$\n\\begin{aligned}\nC_1-2C_2+C_3+C_4-2C_5+C_6&=X_1,\\\\\nC_1+C_2-2C_3+C_4+C_5-2C_6&=X_2,\\\\\nC_1+C_2+C_3-C_4-C_5-C_6&=X_3,\\\\\n\\sum_{i=1}^{6}C_i&=\\gamma I_2.\n\\end{aligned}\n$$",
+          "title": "Feasibility of the explicit simplex-and-interval SDP tuple (Bluhm et al., Appendix A.1)",
+          "value": "One formula for the whole angle interval would give a uniform certificate for the inclusion used to bound measurement incompatibility in the simplex-and-interval case."
+        },
+        "zh": {
+          "statement": "取 $\\gamma=4/(1+\\sqrt{3})$。对实数角度 $\\theta$，设 $X(\\theta)=(X_1,X_2,X_3(\\theta))$，其中各矩阵如下。\n\n$$\nX_1=\\operatorname{diag}(1,-2),\\qquad\nX_2=\\operatorname{diag}(-2,1),\\qquad\nX_3(\\theta)=\\begin{pmatrix}\n\\cos\\theta&\\sin\\theta\\\\\n\\sin\\theta&-\\cos\\theta\n\\end{pmatrix}.\n$$\n\n用 $\\beta(\\theta)$ 定义前两个矩阵块。\n\n$$\n\\begin{aligned}\n\\beta(\\theta)&=\\sqrt{3}\\sqrt{(6-4\\sqrt{3})\\sin\\theta+6\\cos\\theta-4\\sqrt{3}+13},\\\\\nC_1&=\\left(\\frac{1}{\\sqrt{3}}-\\frac12\\right)\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix},\\\\\nC_2(\\theta)&=\\frac1{12}\\begin{pmatrix}\n3\\cos\\theta+8\\sqrt{3}-9-\\beta(\\theta)&3\\sin\\theta-2\\sqrt{3}+3\\\\\n3\\sin\\theta-2\\sqrt{3}+3&-3\\cos\\theta+8\\sqrt{3}-3-\\beta(\\theta)\n\\end{pmatrix}.\n\\end{aligned}\n$$\n\n其余四个矩阵块按式 (47) 定义。以下 $C_i$ 和 $X_3$ 均取角度 $\\theta$ 处的值。\n\n$$\n\\begin{aligned}\nC_3&=-C_1-C_2+\\tfrac12 X_3+\\tfrac{\\gamma}{2}I_2,\\\\\nC_4&=-C_1+\\tfrac13 X_1+\\tfrac13 X_2+\\tfrac{\\gamma}{3}I_2,\\\\\nC_5&=-C_2-\\tfrac13 X_1+\\tfrac{\\gamma}{3}I_2,\\\\\nC_6&=C_1+C_2-\\tfrac13 X_2-\\tfrac12 X_3-\\tfrac{\\gamma}{6}I_2.\n\\end{aligned}\n$$\n\n对每个 $\\theta\\in[0,\\pi/2]$，这个指定的六元组 $(C_1,\\ldots,C_6)$ 是否都是给定 $X(\\theta)$ 和 $\\gamma$ 时半正定规划 (37) 的可行点？可行性要求每个 $C_i$ 在 $M_2(\\mathbb C)$ 中半正定，并且以下四个等式同时成立。\n\n$$\n\\begin{aligned}\nC_1-2C_2+C_3+C_4-2C_5+C_6&=X_1,\\\\\nC_1+C_2-2C_3+C_4+C_5-2C_6&=X_2,\\\\\nC_1+C_2+C_3-C_4-C_5-C_6&=X_3,\\\\\n\\sum_{i=1}^{6}C_i&=\\gamma I_2.\n\\end{aligned}\n$$",
+          "title": "单纯形与区间的显式半正定规划六元组是否可行？（Bluhm 等，附录 A.1）",
+          "value": "若同一个公式在整段角度区间上都可行，就能统一认证单纯形与区间情形下用于约束量子测量不相容性的包含关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andreas Bluhm",
+          "Eric Evert",
+          "Igor Klep",
+          "Victor Magron",
+          "Ion Nechita"
+        ],
+        "locator": "Appendix A.1, “Alternative point that is conjectured to be feasible,” pp. 57–58. See SDP (37), p. 33, Proposition 5.4, p. 34, and Eq. (47), p. 54.",
+        "path": "README.md",
+        "prior_credit": "Bluhm, Evert, Klep, Magron and Nechita proved feasibility by a two-piece construction in Theorem 5.6 and proposed the single formula in Appendix A.1. TrureTuring later formalized feasibility of that exact tuple.",
+        "revision": "daf98bbe5aeabe8601f2859644f2ca68b822f89f",
+        "sha256": "ff59839734de4c6057281dc6e551eff74676b61fe41b1d117f8b8e89ff84be10"
+      },
+      "state": "preparing",
+      "target_digest": "adb3c64ae068ed397847e31b46b7f73cdddc9094e9a00c6fe8fe84ae5e641c67"
+    }
+  }
 }
